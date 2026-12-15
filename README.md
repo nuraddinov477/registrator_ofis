@@ -5,7 +5,7 @@
   <sub>web · React + Vite · Node.js / Express · Prisma · SQLite / PostgreSQL</sub>
 </p>
 
-<p align="center"><a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><a href="https://edujadval.uz"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
 
 ---
 
