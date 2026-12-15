@@ -1,27 +1,80 @@
-# SmartJadval
+<h1 align="center">SmartJadval</h1>
 
-Universitet boshqaruv tizimi (dars jadvali, fakultetlar, kafedralar, oʻqituvchilar va h.k.) — rasmlardagi saytga oʻxshash klon.
+<p align="center">
+  A university registrar system that builds a conflict-free class timetable automatically.<br>
+  <sub>web · React + Vite · Node.js / Express · Prisma · SQLite / PostgreSQL</sub>
+</p>
 
-## Texnologiyalar
-- **React 18** + **Vite** — SPA
-- **Tailwind CSS** — dark/light dizayn
-- **React Router** — sahifalar navigatsiyasi
-- **Lucide React** — ikonkalar
-- **Recharts** — Dashboard grafiklari
-- Maʼlumotlar **localStorage**'da saqlanadi (backend talab qilinmaydi)
+<p align="center"><a href="#part-2-for-engineers">For engineers</a></p>
 
-## Ishga tushirish
+---
+
+# Part 1: the product
+
+## Building a timetable by hand takes weeks
+
+A registrar office has to fit hundreds of groups, teachers, subjects and rooms into a 5-day week.
+Done in spreadsheets, the result has clashes: a teacher in two rooms at once, a group with two
+lessons in the same slot, a lecture hall that is too small. Every change breaks something else.
+
+SmartJadval keeps all of this data in one system and generates the timetable with an algorithm that
+respects the hard rules, then lets the registrar adjust it by hand and track every change.
+
+## Generate the timetable in seconds
+
+<img src="docs/readme/home.jpg" alt="SmartJadval landing page with a sample weekly timetable for one group and zero hard-constraint violations" width="100%">
+
+The scheduling engine first places lessons with a greedy algorithm, then improves the result with
+simulated annealing and a repair step. The goal shown on the page is **0 hard-constraint violations**.
+The finished timetable can be exported to PDF and Excel.
+
+## Everything the registrar office works with
+
+Faculties, departments, specialties, teachers, subjects, academic groups, lecture streams (potok),
+buildings and rooms, teaching workloads and requests: each section supports create, edit and delete.
+
+## Roles, audit log and an AI assistant
+
+Users sign in with roles and permissions. Every change is written to an audit log. An AI assistant
+(Claude API) answers questions about the schedule data.
+
+---
+
+# Part 2: for engineers
+
+## How it fits together
+
+- **Frontend** (`src/`): React 18, Vite, Tailwind CSS, React Router, Recharts, `jspdf` and `xlsx` for exports.
+- **API** (`server/src/`): Express, Prisma ORM, JWT auth with role permissions, `zod` validation,
+  `helmet` and `express-rate-limit`.
+- **Scheduling engine** (`server/src/engine/`): constraints, greedy placement, simulated annealing (`anneal.js`),
+  repair and a job runner. Tests: `server/test/engine.test.js`.
+- **Deploy files:** `docker-compose.yml`, `Dockerfile.web`, `server/Dockerfile`, `render.yaml`, `vercel.json`.
+
+## Run it locally
+
 ```bash
+git clone https://github.com/nuraddinov477/registrator_ofis.git
+cd registrator_ofis
+
+# API (http://localhost:4000)
+cd server
+cp .env.example .env
+npm install
+npm run db:migrate      # creates the database, tables and seed data
+npm run dev
+
+# Frontend (http://localhost:5173), in a second terminal
+cd ..
+cp .env.example .env
 npm install
 npm run dev
 ```
-Soʻng brauzerda `http://localhost:5173` oching.
 
-## Bo'limlar
-Dashboard · Oʻquv yuklamasi · Talabnomalar · Fakultetlar · Kafedralar ·
-Mutaxassisliklar · Oʻqituvchilar · Fanlar bazasi · Akademik guruhlar ·
-Bino va xonalar · Dars jadvali · Foydalanuvchilar · Audit logi
+Run the engine tests: `cd server && npm test`.
 
-Har bir boʻlimda qo'shish / tahrirlash / oʻchirish (CRUD) ishlaydi, oʻzgarishlar
-**Audit logi**da qayd etiladi. Tepadagi ☀️ tugmasi orqali dark/light rejim almashadi.
-```
+## Deploy
+
+See [DEPLOY.md](DEPLOY.md).
+</content>
+</invoke>
