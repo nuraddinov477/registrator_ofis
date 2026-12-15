@@ -3,8 +3,10 @@
 To'liq stek: **React (Vite)** frontend + **Express/Prisma** backend + **gibrid jadval engine**.
 
 ## Demo hisoblar
-- `admin` / `admin123` — Super Admin
-- `operator` / `operator123` — Fakultet operatori
+Seed `admin` (Super Admin) va `operator` (Fakultet operatori) hisoblarini yaratadi.
+Parollar `server/.env` dagi `SEED_ADMIN_PASSWORD` va `SEED_OPERATOR_PASSWORD` orqali beriladi.
+Ular berilmasa, faqat lokal ishlash uchun mo'ljallangan standart parollar ishlatiladi va server bu haqda ogohlantiradi.
+Production'da har doim o'z parollaringizni bering.
 
 ---
 
